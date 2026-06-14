@@ -268,8 +268,17 @@ export const projects: Project[] = [
     subtitle: "Your Private AI Companion",
     status: "live",
     blurb:
-      "A responsive frontend UI for a private, offline-first AI assistant — refined for a smooth, consistent experience across every device.",
-    stack: ["React.js", "Vite", "JavaScript", "HTML5", "CSS3"],
+      "A full-stack private, offline-first AI assistant — a polished, responsive React frontend backed by a Spring Boot API server with JPA and MySQL persistence. The backend is containerized with Docker and deployed on Render, with the client refined for a smooth, consistent experience across every device.",
+    stack: [
+      "React.js",
+      "Vite",
+      "JavaScript",
+      "Spring Boot",
+      "JPA",
+      "MySQL",
+      "Docker",
+      "Render",
+    ],
     links: [
       { label: "Live Demo", href: "https://privoraaai.vercel.app/" },
       { label: "GitHub", href: "https://github.com/Shivansh23-code/Privoraa" },
@@ -309,17 +318,26 @@ export const projects: Project[] = [
     ],
   },
   {
-    name: "RightAway",
-    subtitle: "E-commerce Storefront",
+    name: "ShopVerse",
+    subtitle: "Full-Stack E-commerce Platform",
     status: "live",
     blurb:
-      "A responsive e-commerce storefront with product browsing and a clean, modern shopping experience, deployed on Vercel.",
-    stack: ["React.js", "JavaScript", "CSS3", "Vite"],
+      "A full-stack e-commerce platform with product browsing and a clean, modern shopping experience — backed by a Spring Boot API server with JPA and MySQL persistence, containerized with Docker, and deployed to Vercel.",
+    stack: [
+      "React.js",
+      "JavaScript",
+      "CSS3",
+      "Vite",
+      "Spring Boot",
+      "JPA",
+      "MySQL",
+      "Docker",
+    ],
     links: [
-      { label: "Live Demo", href: "https://ecommerce-right-away.vercel.app" },
+      { label: "Live Demo", href: "https://shop-verse-orpin-psi.vercel.app/" },
       {
         label: "GitHub",
-        href: "https://github.com/Shivansh23-code/Ecommerce-RightAway",
+        href: "https://github.com/Shivansh23-code/ShopVerse",
       },
     ],
   },

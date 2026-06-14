@@ -17,7 +17,7 @@ const PROJECT_ICONS: Record<string, ComponentType> = {
   Privoraa: Bot,
   "Job Portal": Briefcase,
   "Resume System": FileText,
-  RightAway: ShoppingCart,
+  ShopVerse: ShoppingCart,
   "System Configurator": Network,
 };
 
