@@ -1,69 +1,15 @@
-import { Trophy, Medal, Award, GraduationCap } from "lucide-react";
-import type { ComponentType } from "react";
+import { Award, GraduationCap, Trophy } from "lucide-react";
 import { achievements, education } from "../data/content";
-import Reveal from "./Reveal";
-
-const ICON_BY_TAG: Record<string, ComponentType> = {
-  "GATE 2026": Award,
-  Hackathon: Trophy,
-  Athletics: Medal,
-};
 
 export default function Extras() {
   return (
-    <section id="extras">
-      <div className="container">
-        <Reveal>
-          <span className="eyebrow">
-            <span className="verb">GET</span> /highlights
-          </span>
-          <h2 className="section-title">Beyond the code.</h2>
-        </Reveal>
-
-        <div className="ach-grid">
-          {achievements.map((a, i) => {
-            const Icon = ICON_BY_TAG[a.tag] ?? Trophy;
-            return (
-              <Reveal key={a.title} delay={(i % 2) * 80}>
-                <div className="fx-card ach-card">
-                  <span className="ach-ico">
-                    <Icon />
-                  </span>
-                  <div>
-                    <h3>{a.title}</h3>
-                    <p>{a.detail}</p>
-                  </div>
-                </div>
-              </Reveal>
-            );
-          })}
+    <section id="education" className="education-section section-shell">
+      <div className="container education-layout">
+        <div className="section-heading"><p className="eyebrow"><span className="eyebrow-line" /> Education &amp; achievements</p><h2>Grounded in<br />computer science.</h2></div>
+        <div>
+          <article className="education-card"><span className="education-icon"><GraduationCap /></span><div><p className="card-index">CLASS OF {education.year}</p><h3>{education.degree}</h3><p>{education.school}</p></div><strong className="gpa">{education.gpa}<small>CGPA</small></strong></article>
+          <div className="achievement-list">{achievements.map((item, index) => <article key={item.title}><span className="achievement-icon">{index === 0 ? <Trophy /> : <Award />}</span><div><h3>{item.title}</h3><p>{item.detail}</p></div></article>)}</div>
         </div>
-
-        <Reveal delay={120}>
-          <div className="edu-strip">
-            <div className="eL">
-              <span className="ecap">
-                <GraduationCap />
-              </span>
-              <div>
-                <h3>{education.degree}</h3>
-                <p>
-                  {education.school} · {education.university} · Class of{" "}
-                  {education.year}
-                </p>
-              </div>
-            </div>
-            <div className="edu-gpa">
-              <div className="g">
-                {education.gpa.split("/")[0].trim()}
-                <span style={{ fontSize: "1rem", color: "var(--color-faint)" }}>
-                  /10
-                </span>
-              </div>
-              <div className="gl">GPA</div>
-            </div>
-          </div>
-        </Reveal>
       </div>
     </section>
   );

@@ -1,48 +1,15 @@
-import { Code2, LayoutGrid, Database, Wrench, Boxes } from "lucide-react";
 import { stack } from "../data/content";
-import Reveal from "./Reveal";
-
-const ICONS = [Code2, LayoutGrid, Database, Wrench, Boxes];
 
 export default function Stack() {
   return (
-    <section id="stack">
+    <section id="expertise" className="expertise-section section-shell">
       <div className="container">
-        <Reveal>
-          <span className="eyebrow">
-            <span className="verb">GET</span> /skills
-          </span>
-          <h2 className="section-title">The toolkit.</h2>
-          <p className="section-sub">
-            A backend-leaning stack built around Spring Boot, with the
-            event-driven and real-time pieces I reach for in production.
-          </p>
-        </Reveal>
-
-        <div className="skills-grid">
-          {stack.map((layer, i) => {
-            const Icon = ICONS[i % ICONS.length];
-            return (
-              <Reveal key={layer.layer} delay={(i % 2) * 80}>
-                <div className="fx-card skill-cat">
-                  <div className="skill-cat-head">
-                    <span className={`skill-ico ico-${i % 5}`}>
-                      <Icon />
-                    </span>
-                    <h3>{layer.layer}</h3>
-                  </div>
-                  <div className="chips">
-                    {layer.items.map((item) => (
-                      <span className="chip" key={item}>
-                        {item}
-                      </span>
-                    ))}
-                  </div>
-                </div>
-              </Reveal>
-            );
-          })}
+        <div className="section-heading">
+          <p className="eyebrow"><span className="eyebrow-line" /> Technical expertise</p>
+          <h2>Tools I use to<br />solve real problems.</h2>
+          <p className="heading-note">Grouped by the kind of engineering work they support.</p>
         </div>
+        <div className="expertise-list">{stack.map((group, index) => <article className="expertise-row" key={group.layer}><span className="card-index">0{index + 1}</span><h3>{group.layer}</h3><div className="expertise-items">{group.items.map((item) => <span key={item}>{item}</span>)}</div></article>)}</div>
       </div>
     </section>
   );

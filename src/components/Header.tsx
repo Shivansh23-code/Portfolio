@@ -1,77 +1,42 @@
 import { useEffect, useState } from "react";
-import { Menu, X, Code2 } from "lucide-react";
+import { Menu, X, ArrowUpRight } from "lucide-react";
 import { profile } from "../data/content";
 
 const LINKS = [
-  { id: "about", label: "About" },
-  { id: "stack", label: "Stack" },
   { id: "experience", label: "Experience" },
-  { id: "work", label: "Work" },
-  { id: "extras", label: "Extras" },
-  { id: "contact", label: "Contact" },
+  { id: "work", label: "Case studies" },
+  { id: "projects", label: "Projects" },
+  { id: "expertise", label: "Expertise" },
 ];
 
 export default function Header() {
-  const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
-  const firstName = profile.name.split(" ")[0];
-
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 20);
-    onScroll();
-    window.addEventListener("scroll", onScroll, { passive: true });
-    return () => window.removeEventListener("scroll", onScroll);
+    const close = (event: KeyboardEvent) => { if (event.key === "Escape") setOpen(false); };
+    window.addEventListener("keydown", close);
+    return () => window.removeEventListener("keydown", close);
   }, []);
 
   return (
-    <header className={`header${scrolled ? " scrolled" : ""}`}>
-      <div className="container">
-        <a href="#top" className="logo" aria-label="Home">
-          <span className="logo-mark">
-            <Code2 />
-          </span>
-          <span className="logo-name">{firstName}</span>
+    <header className="header">
+      <div className="nav-wrap">
+        <a href="#top" className="brand" aria-label={`${profile.name}, home`}>
+          <span className="brand-mark">ST</span><span>Shivansh Tiwari</span>
         </a>
-
-        <nav className="nav">
-          {LINKS.map((l) => (
-            <a key={l.id} href={`#${l.id}`}>
-              {l.label}
-            </a>
-          ))}
+        <nav className="nav" aria-label="Main navigation">
+          {LINKS.map((item) => <a key={item.id} href={`#${item.id}`}>{item.label}</a>)}
         </nav>
-
         <div className="header-actions">
-          <a href="#contact" className="btn btn-primary magnetic" data-magnetic>
-            Get in touch
-          </a>
-          <button
-            type="button"
-            className="menu-toggle"
-            onClick={() => setOpen((o) => !o)}
-            aria-label="Toggle menu"
-          >
+          <a className="nav-contact" href="#contact">Let’s talk <ArrowUpRight size={15} /></a>
+          <button type="button" className="menu-toggle" aria-label={open ? "Close navigation menu" : "Open navigation menu"} aria-expanded={open} aria-controls="mobile-nav" onClick={() => setOpen((value) => !value)}>
             {open ? <X /> : <Menu />}
           </button>
         </div>
       </div>
-
-      {open && (
-        <div className="mobile-menu">
-          {LINKS.map((l) => (
-            <a key={l.id} href={`#${l.id}`} onClick={() => setOpen(false)}>
-              {l.label}
-            </a>
-          ))}
-          <a
-            href="#contact"
-            className="btn btn-primary btn-block"
-            onClick={() => setOpen(false)}
-          >
-            Get in touch
-          </a>
-        </div>
-      )}
+      <nav id="mobile-nav" className={`mobile-menu${open ? " is-open" : ""}`} aria-label="Mobile navigation" hidden={!open}>
+        {LINKS.map((item) => <a key={item.id} href={`#${item.id}`} onClick={() => setOpen(false)}>{item.label}</a>)}
+        <a href="#contact" onClick={() => setOpen(false)}>Contact</a>
+      </nav>
     </header>
   );
 }

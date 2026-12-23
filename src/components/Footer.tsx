@@ -1,27 +1,6 @@
-import { Mail, Github, Linkedin } from "lucide-react";
-import { contact, profile } from "../data/content";
+import { ArrowUp } from "lucide-react";
+import { profile } from "../data/content";
 
 export default function Footer() {
-  const year = new Date().getFullYear();
-
-  return (
-    <footer className="footer">
-      <div className="container foot-inner">
-        <span className="fl">
-          © {year} {profile.name} — Portfolio · Built with Spring Boot energy ⚡
-        </span>
-        <div className="foot-soc">
-          <a href={`mailto:${contact.email}`} aria-label="Email">
-            <Mail />
-          </a>
-          <a href={contact.github} target="_blank" rel="noreferrer" aria-label="GitHub">
-            <Github />
-          </a>
-          <a href={contact.linkedin} target="_blank" rel="noreferrer" aria-label="LinkedIn">
-            <Linkedin />
-          </a>
-        </div>
-      </div>
-    </footer>
-  );
+  return <footer className="footer"><div className="container footer-inner"><span>© {new Date().getFullYear()} {profile.name}</span><span>Software engineering · Jabalpur, India</span><a href="#top">Back to top <ArrowUp size={15} /></a></div></footer>;
 }

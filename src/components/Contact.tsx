@@ -1,48 +1,12 @@
-import { Mail, Linkedin, Github } from "lucide-react";
+import { ArrowUpRight, Github, Linkedin, Mail } from "lucide-react";
 import { contact } from "../data/content";
-import Reveal from "./Reveal";
 
 export default function Contact() {
   return (
-    <section id="contact" className="contact">
-      <div className="container">
-        <Reveal>
-          <div className="contact-card">
-            <span className="eyebrow">
-              <span className="verb">POST</span> /contact
-            </span>
-            <h2>Let's build something solid.</h2>
-            <p>
-              I'm open to backend and Java developer roles. If you need someone
-              who ships dependable APIs and sweats the architecture, let's talk.
-            </p>
-            <div className="contact-actions">
-              <a
-                href={`mailto:${contact.email}`}
-                className="btn btn-primary magnetic"
-                data-magnetic
-              >
-                <Mail /> Email me
-              </a>
-              <a
-                href={contact.linkedin}
-                target="_blank"
-                rel="noreferrer"
-                className="btn btn-ghost"
-              >
-                <Linkedin /> LinkedIn
-              </a>
-              <a
-                href={contact.github}
-                target="_blank"
-                rel="noreferrer"
-                className="btn btn-ghost"
-              >
-                <Github /> GitHub
-              </a>
-            </div>
-          </div>
-        </Reveal>
+    <section id="contact" className="contact-section section-shell">
+      <div className="container contact-layout">
+        <div><p className="eyebrow"><span className="eyebrow-line" /> Contact</p><h2>Have a thoughtful<br />engineering problem?</h2><p className="contact-copy">I’m open to software engineering opportunities and conversations about backend systems, integrations, and product engineering.</p></div>
+        <div className="contact-panel"><a className="contact-email" href={`mailto:${contact.email}`}><span><Mail size={17} /> Email</span><strong>{contact.email}</strong><ArrowUpRight /></a><a className="contact-social" href={contact.github} target="_blank" rel="noreferrer"><Github size={17} /> GitHub <ArrowUpRight size={16} /></a><a className="contact-social" href={contact.linkedin} target="_blank" rel="noreferrer"><Linkedin size={17} /> LinkedIn <ArrowUpRight size={16} /></a><p className="resume-note">Résumé PDF is not present in the repository yet.</p></div>
       </div>
     </section>
   );

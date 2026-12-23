@@ -1,82 +1,64 @@
-import {
-  Package,
-  Bot,
-  Briefcase,
-  FileText,
-  ShoppingCart,
-  Network,
-  Github,
-  ExternalLink,
-} from "lucide-react";
-import type { ComponentType } from "react";
-import { projects } from "../data/content";
-import Reveal from "./Reveal";
-
-const PROJECT_ICONS: Record<string, ComponentType> = {
-  "SIA — Smart Inventory": Package,
-  Privoraa: Bot,
-  "Job Portal": Briefcase,
-  "Resume System": FileText,
-  ShopVerse: ShoppingCart,
-  "System Configurator": Network,
-};
+import { ArrowUpRight, Github } from "lucide-react";
+import { caseStudies, projects } from "../data/content";
 
 export default function Projects() {
   return (
-    <section id="work">
-      <div className="container">
-        <Reveal>
-          <span className="eyebrow">
-            <span className="verb">GET</span> /projects
-          </span>
-          <h2 className="section-title">Things I've shipped.</h2>
-          <p className="section-sub">
-            Projects where I owned the architecture end to end — from secured
-            REST services to polished frontends.
-          </p>
-        </Reveal>
-
-        <div className="proj-grid">
-          {projects.map((p, i) => {
-            const Icon = PROJECT_ICONS[p.name] ?? Package;
-            return (
-              <Reveal key={p.name} delay={(i % 2) * 80}>
-                <div className="fx-card proj-card">
-                  <div className="proj-top">
-                    <span className="proj-badge">
-                      <Icon />
-                    </span>
-                    <div className="proj-links">
-                      {p.links.map((link) => {
-                        const isDemo = /demo|live/i.test(link.label);
-                        return (
-                          <a
-                            key={link.label}
-                            href={link.href}
-                            target="_blank"
-                            rel="noreferrer"
-                            aria-label={link.label}
-                            title={link.label}
-                          >
-                            {isDemo ? <ExternalLink /> : <Github />}
-                          </a>
-                        );
-                      })}
-                    </div>
-                  </div>
-                  <h3>{p.name}</h3>
-                  <p>{p.blurb}</p>
-                  <div className="proj-stack">
-                    {p.stack.map((s) => (
-                      <span key={s}>{s}</span>
-                    ))}
+    <>
+      <section id="work" className="case-section section-shell">
+        <div className="container">
+          <div className="section-heading case-heading">
+            <p className="eyebrow"><span className="eyebrow-line" /> Professional engineering contributions</p>
+            <h2>Work delivered<br />with product teams.</h2>
+            <p className="heading-note">A summary of my responsibilities and technical contributions. Product ownership and internal implementation details are omitted.</p>
+          </div>
+          <div className="case-list">
+            {caseStudies.map((study) => (
+              <article id={study.id} className="case-study" key={study.id}>
+                <div className="case-main">
+                  <div className="case-number">{study.number}</div>
+                  <div className="case-copy">
+                    <p className="case-context">{study.context}</p>
+                    <h3>{study.title}</h3>
+                    <p>{study.intro}</p>
+                    <h4>My contributions</h4>
+                    <p>{study.contribution}</p>
+                    {study.technologyGroups ? (
+                      <div className="case-tech-groups">
+                        {study.technologyGroups.map((group) => (
+                          <div className="case-tech-group" key={group.label}>
+                            <span>{group.label}</span>
+                            <div className="tag-list">{group.items.map((item) => <span key={item}>{item}</span>)}</div>
+                          </div>
+                        ))}
+                      </div>
+                    ) : (
+                      <div className="tag-list">{study.stack.map((item) => <span key={item}>{item}</span>)}</div>
+                    )}
                   </div>
                 </div>
-              </Reveal>
-            );
-          })}
+              </article>
+            ))}
+          </div>
         </div>
-      </div>
-    </section>
+      </section>
+      <section id="projects" className="projects-section section-shell">
+        <div className="container">
+          <div className="section-heading project-heading">
+            <p className="eyebrow"><span className="eyebrow-line" /> Selected projects</p>
+            <h2>Personal projects<br />and experiments.</h2>
+          </div>
+          <div className="project-grid">
+            {projects.map((project, index) => (
+              <article className="project-card" key={project.name}>
+                <div className="project-card-top"><span className="card-index">PROJECT / 0{index + 1}</span><span className="project-mark">{project.name.slice(0, 1)}</span></div>
+                <h3>{project.name}</h3><p className="project-subtitle">{project.subtitle}</p><p className="project-blurb">{project.blurb}</p>
+                <div className="tag-list">{project.stack.map((item) => <span key={item}>{item}</span>)}</div>
+                <div className="project-links">{project.links.map((link) => <a href={link.href} key={link.label} target="_blank" rel="noreferrer">{link.label === "Source code" || link.label === "Backend" ? <Github size={15} /> : <ArrowUpRight size={15} />}{link.label}</a>)}</div>
+              </article>
+            ))}
+          </div>
+        </div>
+      </section>
+    </>
   );
 }

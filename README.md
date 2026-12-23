@@ -1,96 +1,33 @@
-# Shivansh Tiwari — Portfolio
+# Shivansh Tiwari — Software Engineering Portfolio
 
-A single-page developer portfolio with a clean, modern-SaaS feel — Privoraa-inspired:
-indigo/violet accent on deep navy, Inter + Orbitron type, soft rounded cards, generous
-space, and tasteful motion. Light/dark follows your operating-system preference
-automatically.
+A responsive, single-page portfolio focused on production software engineering, backend systems, and selected projects. Built with React, TypeScript, Vite, CSS, and Lucide icons.
 
-🔗 **Live:** https://portfolioshivansh-gamma.vercel.app/
+## Local development
 
-**Stack:** React 18 · Vite 5 · TypeScript · vanilla CSS (no framework) · lucide-react
-
----
-
-## Run it
-
-```bash
+```sh
 npm install
-npm run dev      # http://localhost:5173
+npm run dev
+npm run typecheck
+npm run build
+npm run preview
 ```
 
-Build for production:
+`npm run build` runs TypeScript checking before creating the production bundle in `dist/`.
 
-```bash
-npm run build    # type-checks (tsc --noEmit), then outputs to /dist
-npm run preview  # preview the built site
-```
+## Project layout
 
----
+- `src/data/content.ts` — profile, experience, case studies, projects, skills, and education content.
+- `src/components/` — page sections and navigation.
+- `src/index.css` — responsive design system, theme colors, and reduced-motion behavior.
+- `index.html` — SEO metadata, structured data, and no-JavaScript summary.
+- `public/` — favicon, social sharing image, web manifest, robots policy, and sitemap.
 
-## Update your content (the only file you need)
+Employer experience is presented as collaborative professional contributions. Product ownership, internal architecture, implementation-specific business rules, and employer screenshots are not included. Personal projects are listed separately from employment contributions.
 
-Everything — summary, skills, experience, projects, achievements, links — lives in:
+## Résumé asset
 
-```
-src/data/content.ts
-```
+The portfolio currently has no résumé PDF. When a verified résumé is available, add it to `public/` and add a download link in the header, hero, and contact sections.
 
-Edit that file and the whole site updates. No component changes needed.
+## Preview deployment
 
-- **Add a project:** push a new object into the `projects` array (set `status: "live"` to make its dot pulse).
-- **Add a job:** push into `experience` (set `status: "running"` to make it pulse live).
-- **Change skills:** edit the `stack` layers — they drive both the Stack section and the marquee.
-
-The three "What I do" cards and the hero sub-line are written inline in
-`src/components/Features.tsx` and `src/components/Hero.tsx`.
-
----
-
-## Theming
-
-Light is the `:root` default; the dark palette lives in a
-`@media (prefers-color-scheme: dark)` block in `src/index.css`, so the site matches
-the OS theme with **zero JavaScript** and switches live if you change it. All colours
-are CSS variables (`--color-primary`, `--color-bg`, `--color-accent-fg`, …) — change
-them in one place to re-skin everything.
-
----
-
-## Animations
-
-All GPU-friendly (transform/opacity/filter) and disabled under
-`prefers-reduced-motion`:
-
-- Scroll progress bar, blur-in scroll reveals, count-up hero stats
-- Cursor spotlight + 3D tilt on cards, magnetic CTA buttons, global cursor glow
-- Animated gradient headline, button sheen sweep, pulsing live dots
-- Floating hero icon, drifting aurora background, infinite tech marquee, nav underlines
-
----
-
-## SEO
-
-- Rich meta + Open Graph + Twitter cards and **JSON-LD** (`Person` + `WebSite`) in `index.html`
-- `public/robots.txt`, `public/sitemap.xml`, `public/site.webmanifest`, `public/og-image.svg`
-- The live domain is referenced in `index.html`, `robots.txt` and `sitemap.xml` — update all
-  three if the deploy URL changes, then submit the sitemap in Google Search Console.
-
----
-
-## Project structure
-
-```
-index.html               # SEO head (meta, OG, JSON-LD), fonts, theme-color
-public/                   # robots.txt, sitemap.xml, site.webmanifest, og-image.svg, favicon
-src/
-├── main.tsx              # React entry
-├── App.tsx               # page composition + card/magnetic cursor effects
-├── index.css             # full vanilla-CSS design system (tokens, components, animations)
-├── data/content.ts       # ← edit this to update everything
-└── components/
-    ├── ScrollProgress.tsx · CursorGlow.tsx   # global motion
-    ├── Header.tsx · Footer.tsx
-    ├── Hero.tsx · Marquee.tsx
-    ├── Features.tsx · Stack.tsx · Experience.tsx · Projects.tsx · Extras.tsx · Contact.tsx
-    ├── Reveal.tsx · CountUp.tsx               # scroll/animation helpers
-```
+The project is configured for Vercel static deployment. Use a non-production preview deployment for review. The existing production URL is `https://portfolioshivansh-gamma.vercel.app/`.
