@@ -25,7 +25,10 @@ export interface Job {
 export interface Project {
   name: string;
   subtitle: string;
-  blurb: string;
+  summary: string;
+  engineering: string[];
+  status: string;
+  visual: { label: string; steps: string[] };
   stack: string[];
   links: { label: string; href: string }[];
 }
@@ -91,7 +94,7 @@ export const caseStudies = [
     intro:
       "Contributed as part of the engineering team to production social publishing capabilities, including third-party integrations, scheduling, and customer-facing workflows.",
     contribution:
-      "Backend contributions used Java and Spring Boot. Frontend contributions used React.js, Next.js, and TypeScript. Work included integrations, publishing and scheduling capabilities, operational controls, production issue investigation, and reliability improvements. Product and service ownership remain with MBG Card India and its engineering team.",
+      "Built and maintained backend services with Java and Spring Boot, alongside interfaces in React.js, Next.js, and TypeScript. Contributed to third-party integrations, scheduling workflows, operational controls, and production issue resolution.",
     stack: ["Java", "Spring Boot", "React.js", "Next.js", "TypeScript"],
     technologyGroups: [
       { label: "Backend", items: ["Java", "Spring Boot"] },
@@ -106,7 +109,7 @@ export const caseStudies = [
     intro:
       "Contributed to a production CRM through backend engineering, integrations, and production support as part of the company engineering team.",
     contribution:
-      "Responsibilities included REST API development and maintenance, service-layer changes, data access, authorization, notification integrations, background processing, and production debugging. Internal workflows and implementation details are intentionally omitted.",
+      "Developed and maintained REST APIs, service logic, data access, authorization, notification integrations, and background processing. Investigated production issues and shipped focused reliability fixes.",
     stack: ["Java", "Spring Boot", "REST APIs", "Backend integrations"],
   },
   {
@@ -117,7 +120,7 @@ export const caseStudies = [
     intro:
       "Contributed to customer support and internal business applications, working within existing product teams and application boundaries.",
     contribution:
-      "Work included API changes, business-rule implementation, database-backed operations, and integrations. Specific internal module names and detailed business rules are omitted.",
+      "Implemented API and business-logic changes across database-backed applications and integrations, supporting customer service and internal operations.",
     stack: ["Java", "Spring Boot", "React", "MySQL"],
   },
   {
@@ -128,27 +131,41 @@ export const caseStudies = [
     intro:
       "Contributed to customer-facing Android applications as part of a collaborative delivery effort.",
     contribution:
-      "Contributions included backend integration, technical guidance, and mentoring another developer. Application ownership and delivery were shared with the wider team.",
+      "Contributed backend integration support for Android applications and provided technical guidance and mentorship during delivery.",
     stack: ["Flutter", "Android", "Backend integration"],
   },
 ];
 
 export const projects: Project[] = [
   {
-    name: "Smart Inventory",
-    subtitle: "Personal project · inventory & product management API",
-    blurb:
-      "A modular Spring Boot backend for product, category, and inventory management, with JWT-secured REST APIs and Swagger documentation.",
-    stack: ["Java", "Spring Boot", "Spring Security", "JPA", "MySQL"],
-    links: [{ label: "Source code", href: "https://github.com/Shivansh23-code/SIA-Smart-Inventory---Backend" }],
+    name: "Privoraa",
+    subtitle: "Personal project · AI workspace",
+    summary: "A React workspace paired with a Java 21 and Spring Boot API for model-backed chat, streaming responses, and document-grounded retrieval.",
+    engineering: ["JWT authentication and persisted conversations", "Provider abstraction for local and hosted models", "SSE streaming with retrieval and rate limiting"],
+    status: "Active development · public demo status unverified",
+    visual: { label: "APPLICATION FLOW", steps: ["React workspace", "Spring Boot API", "Model providers"] },
+    stack: ["Java 21", "Spring Boot", "React", "JWT", "MySQL", "Redis"],
+    links: [{ label: "Source code", href: "https://github.com/Shivansh23-code/Privoraa" }],
   },
   {
-    name: "System Configurator",
-    subtitle: "Personal project · component-based system model service",
-    blurb:
-      "A Spring Boot service exposing REST CRUD operations for modular system components, backed by MySQL and documented with Swagger.",
-    stack: ["Java", "Spring Boot", "REST", "MySQL", "Swagger"],
-    links: [{ label: "Source code", href: "https://github.com/Shivansh23-code/system-model-service" }],
+    name: "ShopVerse",
+    subtitle: "Personal project · e-commerce application",
+    summary: "A Java 21 and Spring Boot API for a storefront, with a separate React client currently backed by an in-browser mock API.",
+    engineering: ["JWT authentication and role-based access", "Catalog, cart, order, coupon, and review workflows", "Flyway migrations and unit/integration test coverage"],
+    status: "Backend implemented · frontend integration pending",
+    visual: { label: "CURRENT PROJECT STATE", steps: ["React storefront + mocks", "Spring Boot API", "Integration pending"] },
+    stack: ["Java 21", "Spring Boot", "React", "JWT", "MySQL", "Flyway"],
+    links: [{ label: "Source code", href: "https://github.com/Shivansh23-code/ShopVerse" }],
+  },
+  {
+    name: "Smart Inventory",
+    subtitle: "Personal project · inventory management API",
+    summary: "A modular Spring Boot service for product, category, and inventory operations, with secured REST endpoints and API documentation.",
+    engineering: ["JWT-protected API access", "Separate product, category, and inventory concerns", "Inventory validation for stock operations"],
+    status: "Backend project · no live demo",
+    visual: { label: "SERVICE AREAS", steps: ["Catalog", "Inventory", "Secured API"] },
+    stack: ["Java", "Spring Boot", "Spring Security", "JPA", "MySQL"],
+    links: [{ label: "Source code", href: "https://github.com/Shivansh23-code/SIA-Smart-Inventory---Backend" }],
   },
 ];
 
