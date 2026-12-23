@@ -51,7 +51,7 @@ export const contact: Contact = {
 export const experience: Job[] = [
   {
     company: "MBG Card India Pvt. Ltd.",
-    title: "Java Developer",
+    title: "Software Developer",
     location: "Jabalpur, Madhya Pradesh",
     period: "Apr 2026 — Present",
     current: true,

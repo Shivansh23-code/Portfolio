@@ -5,12 +5,26 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="theme-color" content="#f5f5f1" />
     <title>Shivansh Tiwari | Software Engineer — Backend &amp; Distributed Systems</title>
-    <meta name="description" content="Shivansh Tiwari is a software engineer at MBG Card India, contributing to production applications with Java, Spring Boot, frontend technologies, and event-driven systems." />
+    <meta name="description" content="Shivansh Tiwari is a Software Developer at MBG Card India, contributing to production applications with Java, Spring Boot, frontend technologies, and event-driven systems." />
     <meta name="author" content="Shivansh Tiwari" />
     <meta name="robots" content="index, follow, max-image-preview:large" />
     <link rel="canonical" href="https://portfolioshivansh-gamma.vercel.app/" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="manifest" href="/site.webmanifest" />
+    <script>
+      (() => {
+        let preference = "system";
+        try {
+          const saved = localStorage.getItem("portfolio-theme");
+          if (saved === "light" || saved === "dark" || saved === "system") preference = saved;
+        } catch {}
+        const resolved = preference === "system"
+          ? (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light")
+          : preference;
+        document.documentElement.dataset.theme = resolved;
+        document.documentElement.style.colorScheme = resolved;
+      })();
+    </script>
     <meta property="og:type" content="profile" />
     <meta property="og:site_name" content="Shivansh Tiwari" />
     <meta property="og:title" content="Shivansh Tiwari | Software Engineer" />
@@ -23,7 +37,7 @@
     <meta name="twitter:description" content="Backend and distributed systems engineering with Java, Spring Boot, modern frontend technologies, and production experience." />
     <meta name="twitter:image" content="https://portfolioshivansh-gamma.vercel.app/og-image.svg" />
     <script type="application/ld+json">
-      {"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://portfolioshivansh-gamma.vercel.app/#website","url":"https://portfolioshivansh-gamma.vercel.app/","name":"Shivansh Tiwari — Software Engineer","publisher":{"@id":"https://portfolioshivansh-gamma.vercel.app/#person"}},{"@type":"ProfilePage","@id":"https://portfolioshivansh-gamma.vercel.app/#webpage","url":"https://portfolioshivansh-gamma.vercel.app/","name":"Shivansh Tiwari | Software Engineer — Backend & Distributed Systems","mainEntity":{"@id":"https://portfolioshivansh-gamma.vercel.app/#person"}},{"@type":"Person","@id":"https://portfolioshivansh-gamma.vercel.app/#person","name":"Shivansh Tiwari","url":"https://portfolioshivansh-gamma.vercel.app/","jobTitle":"Software Engineer — Backend & Distributed Systems","email":"mailto:shivanshtiwari887@gmail.com","worksFor":{"@type":"Organization","name":"MBG Card India Pvt. Ltd."},"alumniOf":{"@type":"CollegeOrUniversity","name":"Gyan Ganga College of Technology, RGPV"},"address":{"@type":"PostalAddress","addressLocality":"Jabalpur","addressRegion":"Madhya Pradesh","addressCountry":"IN"},"sameAs":["https://github.com/Shivansh23-code","https://linkedin.com/in/shivansh-tiwari-53485327bs"],"knowsAbout":["Java","Spring Boot","Backend engineering","Distributed systems","React","TypeScript","Apache Kafka","Redis"]}]}
+      {"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://portfolioshivansh-gamma.vercel.app/#website","url":"https://portfolioshivansh-gamma.vercel.app/","name":"Shivansh Tiwari — Software Engineer","publisher":{"@id":"https://portfolioshivansh-gamma.vercel.app/#person"}},{"@type":"ProfilePage","@id":"https://portfolioshivansh-gamma.vercel.app/#webpage","url":"https://portfolioshivansh-gamma.vercel.app/","name":"Shivansh Tiwari | Software Engineer — Backend & Distributed Systems","mainEntity":{"@id":"https://portfolioshivansh-gamma.vercel.app/#person"}},{"@type":"Person","@id":"https://portfolioshivansh-gamma.vercel.app/#person","name":"Shivansh Tiwari","url":"https://portfolioshivansh-gamma.vercel.app/","jobTitle":"Software Engineer — Backend & Distributed Systems","worksFor":{"@type":"Organization","name":"MBG Card India Pvt. Ltd."},"hasOccupation":{"@type":"Occupation","name":"Software Developer","occupationLocation":{"@type":"Country","name":"India"}},"email":"mailto:shivanshtiwari887@gmail.com","alumniOf":{"@type":"CollegeOrUniversity","name":"Gyan Ganga College of Technology, RGPV"},"address":{"@type":"PostalAddress","addressLocality":"Jabalpur","addressRegion":"Madhya Pradesh","addressCountry":"IN"},"sameAs":["https://github.com/Shivansh23-code","https://linkedin.com/in/shivansh-tiwari-53485327bs"],"knowsAbout":["Java","Spring Boot","Backend engineering","Distributed systems","React","TypeScript","Apache Kafka","Redis"]}]}
     </script>
   </head>
   <body>
@@ -31,7 +45,7 @@
     <noscript>
       <main>
         <h1>Shivansh Tiwari — Software Engineer, Backend &amp; Distributed Systems</h1>
-        <p>Software engineer at MBG Card India Pvt. Ltd., contributing to production applications with Java, Spring Boot, React, Next.js, TypeScript, and event-driven systems.</p>
+        <p>Software Developer at MBG Card India Pvt. Ltd., contributing to production applications with Java, Spring Boot, React, Next.js, TypeScript, and event-driven systems.</p>
         <h2>Professional engineering contributions</h2>
         <p>Contributions to backend services and frontend workflows at MBG Card India Pvt. Ltd., delivered collaboratively within product teams. Product ownership and internal implementation details are omitted.</p>
         <h2>Contact</h2>

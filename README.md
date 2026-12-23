@@ -19,10 +19,13 @@ npm run preview
 - `src/data/content.ts` — profile, experience, case studies, projects, skills, and education content.
 - `src/components/` — page sections and navigation.
 - `src/index.css` — responsive design system, theme colors, and reduced-motion behavior.
+- `src/theme/ThemeProvider.tsx` — centralized light, dark, and system preference handling.
 - `index.html` — SEO metadata, structured data, and no-JavaScript summary.
 - `public/` — favicon, social sharing image, web manifest, robots policy, and sitemap.
 
 Employer experience is presented as collaborative professional contributions. Product ownership, internal architecture, implementation-specific business rules, and employer screenshots are not included. Personal projects are listed separately from employment contributions.
+
+The current MBG Card India role is listed as **Software Developer**. The portfolio headline remains **Software Engineer — Backend & Distributed Systems**.
 
 ## Résumé asset
 
